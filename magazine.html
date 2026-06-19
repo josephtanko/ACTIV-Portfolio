@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ACTIV — UI/UX Concept</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', 'Liberation Sans', Arial, sans-serif;
+    color: #111827;
+    width: 1000px;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 1000px; padding: 0 0 60px 0; }
+
+  /* ===== MASTHEAD ===== */
+  .masthead {
+    padding: 64px 70px 40px 70px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2B4EFF;
+    margin-bottom: 18px;
+  }
+  .masthead h1 {
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    color: #111827;
+    margin-bottom: 16px;
+    max-width: 760px;
+  }
+  .masthead h1 span { color: #2B4EFF; font-weight: 700; }
+  .masthead .dek {
+    font-size: 15px;
+    font-weight: 300;
+    color: #4B5563;
+    line-height: 1.65;
+    max-width: 600px;
+    margin-bottom: 28px;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .byline .name { font-size: 13px; font-weight: 700; color: #111827; }
+  .byline .role { font-size: 11.5px; font-weight: 300; color: #6B7280; }
+  .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: #D1D5DB; }
+  .byline .pill {
+    background: #EEF2FF; color: #2B4EFF; font-size: 10px; font-weight: 700;
+    padding: 4px 11px; border-radius: 99px; letter-spacing: 0.3px;
+  }
+
+  /* ===== INTRO NOTE (magazine pull-quote style) ===== */
+  .intro-note {
+    display: flex;
+    padding: 44px 70px;
+    gap: 50px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .intro-note .label-col {
+    width: 160px;
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    padding-top: 4px;
+  }
+  .intro-note .text-col {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: #374151;
+    max-width: 700px;
+  }
+  .intro-note .text-col b { font-weight: 600; color: #111827; }
+
+  /* ===== SECTION: FRAME + ANNOTATION ===== */
+  .spread {
+    display: flex;
+    padding: 56px 70px;
+    gap: 50px;
+    border-bottom: 1px solid #E5E7EB;
+    align-items: flex-start;
+  }
+  .spread.reverse { flex-direction: row-reverse; }
+
+  .frame-col {
+    flex: 1.55;
+  }
+  .frame-col .tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #2B4EFF;
+    margin-bottom: 12px;
+  }
+  .frame-image-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 16px 40px rgba(43,78,255,0.10), 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .frame-image-wrap img {
+    width: 100%;
+    display: block;
+  }
+  .frame-image-wrap.pad-frame {
+    background: #F0F4FF;
+    padding: 28px;
+  }
+  .frame-image-wrap.pad-frame img {
+    border-radius: 8px;
+  }
+  .frame-image-wrap.dark-pad {
+    background: #E8E9ED;
+    padding: 30px 60px;
+  }
+
+  .notes-col {
+    width: 230px;
+    flex-shrink: 0;
+    padding-top: 6px;
+  }
+  .notes-col h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .note-block {
+    margin-bottom: 18px;
+  }
+  .note-block .note-kicker {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    margin-bottom: 5px;
+  }
+  .note-block p {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: #4B5563;
+  }
+  .note-block .accent { color: #2B4EFF; font-weight: 600; }
+  .swatch-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  .swatch {
+    width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* ===== CLOSING ===== */
+  .closing {
+    padding: 56px 70px 0 70px;
+    display: flex;
+    gap: 50px;
+  }
+  .closing .label-col {
+    width: 160px;
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    padding-top: 4px;
+  }
+  .closing .text-col {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: #374151;
+    max-width: 640px;
+  }
+  .closing .text-col b { font-weight: 600; color: #111827; }
+
+  .colophon {
+    margin-top: 50px;
+    padding: 26px 70px 0 70px;
+    border-top: 1px solid #E5E7EB;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .colophon .brandmark {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1E2A78;
+  }
+  .colophon .brandmark span { color: #2B4EFF; }
+  .colophon .meta {
+    font-size: 10.5px;
+    font-weight: 300;
+    color: #9CA3AF;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="eyebrow">UI/UX Design Intern — Concept Submission</div>
+    <h1>Here's what I'd build for <span>ACTIV</span>.</h1>
+    <p class="dek">Rather than sending a generic portfolio,  I spent time inside your actual product, understanding it's language; the royal blues, the Lucide icon set, the button shapes,  I preserved the style and designed the dashboard I'd want to ship in week one.</p>
+    <div class="byline">
+      <span class="name">Joseph Tanko</span>
+      <span class="dot"></span>
+      <span class="role">UI/UX Design — Figma · Photoshop · Illustrator</span>
+      <span class="pill">CONCEPT AUDITION</span>
+    </div>
+  </div>
+
+  <!-- INTRO NOTE -->
+  <div class="intro-note">
+    <div class="label-col">Approach</div>
+    <div class="text-col">
+      ACTIV's homepage already speaks a clear visual language — <b>royal blue, white cards, soft shadows — it's simple and clutter free</b>. Rather than impose a new style on top of that, every screen here borrows directly from what's already live on your website: the same blue (#2B4EFF), the same pill-shaped buttons from your "Start for Free" CTA, and an icon set chosen to match the rounded outline style on your landing page. The goal wasn't to redesign ACTIV but it was to extend it into the final product itself.
+    </div>
+  </div>
+
+  <!-- SPREAD 1: DASHBOARD -->
+  <div class="spread">
+    <div class="frame-col">
+      <div class="tag">Screen 01 — Dashboard</div>
+      <div class="frame-image-wrap">
+        <img src="images/01_Dashboard.png" alt="ACTIV Dashboard">
+      </div>
+    </div>
+    <div class="notes-col">
+      <h3>The business&nbsp;overview, at a glance</h3>
+      <div class="note-block">
+        <div class="note-kicker">Why this layout</div>
+        <p>Your site leans heavily on numbers and graphs to signal credibility, so the dashboard opens with four stat cards off the rip — revenue, invoices, receipts, stock.</p>
+      </div>
+      <div class="note-block">
+        <div class="note-kicker">Color system</div>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#2B4EFF"></div>
+          <div class="swatch" style="background:#1E2A78"></div>
+          <div class="swatch" style="background:#EEF2FF"></div>
+          <div class="swatch" style="background:#F0F4FF"></div>
+        </div>
+        <p>Pulled directly from activ.ng — primary blue, deep indigo for logo/headings, and the pale blue used for icon badges and backgrounds.</p>
+      </div>
+      <div class="note-block">
+        <div class="note-kicker">Quick Actions</div>
+        <p>The pill buttons reuse the exact shape and weight of your <span class="accent">"Start for Free"</span> button — same product, same confidence, just inside the app instead of the landing page.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPREAD 2: CHART DETAIL (reversed) -->
+  <div class="spread reverse">
+    <div class="frame-col">
+      <div class="tag">Detail — Revenue Chart</div>
+      <div class="frame-image-wrap pad-frame">
+        <img src="images/Revenue_Chart_-_Context.png" alt="Revenue chart detail — Display and On Hover">
+      </div>
+    </div>
+    <div class="notes-col">
+      <h3>Designed to be read in three seconds</h3>
+      <div class="note-block">
+        <div class="note-kicker">Interaction</div>
+        <p>Hovering any point on the line reveals a tooltip with the exact figure and date range — shown here side-by-side with the default view, so precision is available on demand without crowding the chart.</p>
+      </div>
+      <div class="note-block">
+        <div class="note-kicker">Why a line, not bars</div>
+        <p>A gradient area beneath the chart gives "growth" almost instantly — fitting for a business owner checking in for ten seconds between customers, and not trying to analyze some stock-market chart.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPREAD 3: MOBILE EMPTY STATE -->
+  <div class="spread">
+    <div class="frame-col" style="flex: 0.85;">
+      <div class="tag">Screen 02 — Mobile, First Login</div>
+      <div class="frame-image-wrap" style="width: 80%;">
+        <img src="images/02_Mobile_Empty_State.png" alt="Mobile empty state">
+      </div>
+    </div>
+    <div class="notes-col">
+      <h3>What a brand-new user actually sees</h3>
+      <div class="note-block">
+        <div class="note-kicker">The gap most teams skip</div>
+        <p>Every demo shows a dashboard full of data. Real users open this with zero invoices and zero receipts — so I designed for that moment specifically, not just the happy path.</p>
+      </div>
+      <div class="note-block">
+        <div class="note-kicker">One clear action</div>
+        <p>Instead of six empty modules competing for attention, a single CTA — <span class="accent">"Create your first Invoice"</span> — tells a new SME owner exactly what to do next.</p>
+      </div>
+      <div class="note-block">
+        <div class="note-kicker">Why mobile first here</div>
+        <p>Most Nigerian SME owners will open ACTIV on a phone before a laptop. The first impression has to hold up at 390px wide.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPREAD 4: SHARE MODAL (reversed) -->
+  <div class="spread reverse">
+    <div class="frame-col">
+      <div class="tag">Interaction — "Share Catalog"</div>
+      <div class="frame-image-wrap dark-pad">
+        <img src="images/03_Share_Catalog_Modal_cropped.png" alt="Share Catalog modal">
+      </div>
+    </div>
+    <div class="notes-col">
+      <h3>One tap from back-office to storefront</h3>
+      <div class="note-block">
+        <div class="note-kicker">Why this exists</div>
+        <p>"Products" already lives in your nav — but nothing on the dashboard turns that into something a customer can actually see. This modal closes that gap in one click.</p>
+      </div>
+      <div class="note-block">
+        <div class="note-kicker">What's inside</div>
+        <p>A copyable storefront link plus direct share icons for WhatsApp, Instagram, Facebook and X — the channels Nigerian SMEs actually sell through.</p>
+      </div>
+      <div class="note-block">
+        <div class="note-kicker">The bigger idea</div>
+        <p>It reframes ACTIV from a record-keeping tool into something that helps a business <span class="accent">make a sale</span>, not just track one.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="label-col">Closing Note</div>
+    <div class="text-col">
+      This is just a first pass, built in 2 days from the outside looking in. If you give me <b>30 minutes with your product team</b> we can validate real usage patterns before taking any of this further. The full Figma file is available on request, including components, variants, and the prototype flow connecting all four screens.
+    </div>
+  </div>
+
+  <div class="colophon">
+    <div class="brandmark"><span>activ</span> — concept by Joseph Tanko</div>
+    <div class="meta">UI/UX Design Intern Application · 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
